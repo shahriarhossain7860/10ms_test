@@ -1,0 +1,139 @@
+{
+  "notices": [
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Exam routine published",
+      "title_bn": "পরীক্ষার রুটিন প্রকাশিত হয়েছে",
+      "body_en": "The half-yearly examination routine is now live. Please check your subject dates, hall room numbers, and reporting times carefully before next week.",
+      "body_bn": "অর্ধবার্ষিক পরীক্ষার রুটিন প্রকাশিত হয়েছে। আগামী সপ্তাহের আগে আপনার বিষয়ের তারিখ, পরীক্ষার কক্ষ নম্বর এবং উপস্থিতির সময় ভালোভাবে দেখে নিন।",
+      "published_at": "08:30:00",
+      "is_read": false,
+      "attachment_url": "https://notice101.example.edu/files/exam-routine-2026.pdf",
+      "attachment_label_en": "Exam Routine PDF",
+      "attachment_label_bn": "পরীক্ষার রুটিন পিডিএফ"
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "title_en": "New live class added",
+      "title_bn": "নতুন লাইভ ক্লাস যোগ হয়েছে",
+      "body_en": "An extra Physics problem-solving live class has been scheduled for tonight at 8:00 PM to review mechanics numericals before the quiz.",
+      "body_bn": "কুইজের আগে বলবিদ্যার গাণিতিক সমস্যা অনুশীলনের জন্য আজ রাত ৮:০০টায় একটি অতিরিক্ত পদার্থবিজ্ঞান লাইভ ক্লাস যোগ করা হয়েছে।",
+      "published_at": "10:15:00",
+      "is_read": false,
+      "attachment_url": "https://notice101.example.edu/classes/physics-live",
+      "attachment_label_en": "Class Schedule Link",
+      "attachment_label_bn": "ক্লাসের সময়সূচি লিংক"
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_009",
+      "category": "general",
+      "title_en": "Fee reminder",
+      "title_bn": "বেতন পরিশোধের অনুস্মারক",
+      "body_en": "This is a gentle reminder that the monthly tuition fee is due by the 15th of this month. You can ignore this notice if you have already paid.",
+      "body_bn": "মাসিক বেতন পরিশোধের শেষ তারিখ এই মাসের ১৫ তারিখ। আপনি ইতোমধ্যে পরিশোধ করে থাকলে এই বিজ্ঞপ্তিটি উপেক্ষা করুন।",
+      "published_at": "14:20:00",
+      "is_read": true
+    },
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "exams",
+      "title_en": "Biology quiz syllabus updated",
+      "title_bn": "জীববিজ্ঞান কুইজের সিলেবাস হালনাগাদ",
+      "body_en": "Friday's short quiz will cover Chapters 3 and 4 only. Chapter 5 has been moved to next month's assessment.",
+      "body_bn": "শুক্রবারের সংক্ষিপ্ত কুইজে শুধুমাত্র অধ্যায় ৩ ও ৪ থাকবে। অধ্যায় ৫ আগামী মাসের মূল্যায়নে স্থানান্তর করা হয়েছে।",
+      "published_at": "12:40:00",
+      "is_read": false,
+      "attachment_url": "https://notice101.example.edu/files/biology-syllabus.pdf",
+      "attachment_label_en": "Updated Syllabus",
+      "attachment_label_bn": "হালনাগাদ সিলেবাস"
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_010",
+      "category": "classes",
+      "title_en": "Chemistry lab worksheet uploaded",
+      "title_bn": "রসায়ন ল্যাব ওয়ার্কশিট আপলোড হয়েছে",
+      "body_en": "Please review the titration safety checklist and print the worksheet before joining Thursday's practical session.",
+      "body_bn": "বৃহস্পতিবারের ব্যবহারিক ক্লাসে যোগ দেওয়ার আগে টাইট্রেশন নিরাপত্তা তালিকা দেখে নিন এবং ওয়ার্কশিটটি সংগ্রহে রাখুন।",
+      "published_at": "15:10:00",
+      "is_read": true,
+      "attachment_url": "https://notice101.example.edu/files/chemistry-lab-worksheet.pdf",
+      "attachment_label_en": "Lab Worksheet PDF",
+      "attachment_label_bn": "ল্যাব ওয়ার্কশিট পিডিএফ"
+    },
+    {
+      "id": "n_011",
+      "category": "exams",
+      "title_en": "Weekly quiz results published",
+      "title_bn": "সাপ্তাহিক কুইজের ফলাফল প্রকাশিত",
+      "body_en": "Scores and answer explanations for Weekly Quiz 4 are now available. Review the feedback section to spot areas to improve.",
+      "body_bn": "সাপ্তাহিক কুইজ ৪-এর নম্বর ও উত্তর ব্যাখ্যা এখন দেখা যাচ্ছে। উন্নতির ক্ষেত্রগুলো বুঝতে ফিডব্যাক অংশটি দেখে নিন।",
+      "published_at": "18:05:00",
+      "is_read": true
+    },
+    {
+      "id": "n_012",
+      "category": "general",
+      "title_en": "Science fair registration open",
+      "title_bn": "বিজ্ঞান মেলার নিবন্ধন শুরু হয়েছে",
+      "body_en": "Form a team of up to 3 students and submit your project idea by Friday evening to participate in the annual inter-class science fair.",
+      "body_bn": "বার্ষিক আন্তঃশ্রেণি বিজ্ঞান মেলায় অংশ নিতে সর্বোচ্চ ৩ জনের দল গঠন করে শুক্রবার সন্ধ্যার মধ্যে আপনার প্রকল্পের ধারণা জমা দিন।",
+      "published_at": "20:00:00",
+      "is_read": false,
+      "attachment_url": "https://notice101.example.edu/events/science-fair-registration",
+      "attachment_label_en": "Registration Form",
+      "attachment_label_bn": "নিবন্ধন ফর্ম"
+    }
+  ]
+}

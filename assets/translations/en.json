@@ -1,0 +1,93 @@
+{
+  "app": {
+    "title": "Notice 101"
+  },
+  "notices": {
+    "screen_title": "Notices",
+    "mark_all_read": "Mark all read",
+    "unread_badge_label": "{} unread",
+    "badge_new": "New",
+    "badge_read": "Read",
+    "filters": {
+      "all": "All",
+      "unread": "Unread",
+      "exams": "Exams",
+      "classes": "Classes",
+      "general": "General"
+    },
+    "categories": {
+      "exams": "Exams",
+      "classes": "Classes",
+      "general": "General"
+    },
+    "empty": {
+      "title": "No notices yet",
+      "subtitle": "New notices from your school show up here",
+      "unread_title": "You're all caught up",
+      "unread_subtitle": "You have read every notice for now.",
+      "category_title": "No notices in this category",
+      "category_subtitle": "Try switching filters to view other school updates.",
+      "clear_filter": "Show all notices"
+    },
+    "error": {
+      "title": "Couldn't load notices",
+      "subtitle": "Check your connection and try again.",
+      "retry": "Retry"
+    },
+    "snackbar": {
+      "save_read_failed": "Couldn't mark as read",
+      "save_unread_failed": "Couldn't mark as unread",
+      "save_all_failed": "Couldn't mark all as read",
+      "refresh_failed": "Couldn't refresh notices",
+      "marked_read": "Marked as read",
+      "marked_unread": "Marked as unread",
+      "marked_all_read": "All notices marked as read",
+      "retry": "RETRY",
+      "undo": "UNDO"
+    },
+    "swipe": {
+      "mark_read": "Mark as read",
+      "mark_unread": "Mark as unread"
+    },
+    "attachment": {
+      "default_label": "View attachment",
+      "sheet_title": "Attachment",
+      "copy_link": "Copy link",
+      "open_link": "Open link",
+      "copied": "Link copied to clipboard",
+      "cannot_open": "Couldn't open this link on this device",
+      "close": "Close"
+    },
+    "time": {
+      "am": "AM",
+      "pm": "PM"
+    },
+    "semantics": {
+      "unread_notice": "Unread notice: {}",
+      "read_notice": "Read notice: {}",
+      "expanded_hint": "Double tap to collapse notice",
+      "collapsed_hint": "Double tap to read full notice",
+      "language_toggle": "Switch language",
+      "theme_toggle": "Switch theme",
+      "debug_tools": "Open test controls"
+    }
+  },
+  "controls": {
+    "language_code": "বাং",
+    "theme_light": "Light mode",
+    "theme_dark": "Dark mode"
+  },
+  "debug": {
+    "title": "Test Controls",
+    "subtitle": "Deterministic switches to verify loading, empty, error, and rollback states.",
+    "fail_next_load": "Fail next load once",
+    "fail_next_load_desc": "Next fetch or refresh fails once, then resets automatically.",
+    "fail_next_save": "Fail next save once",
+    "fail_next_save_desc": "Next mark-read, mark-all, or swipe save fails once and rolls back.",
+    "simulate_empty": "Simulate empty response once",
+    "simulate_empty_desc": "Next fetch returns an empty notice list once, then resets.",
+    "reload_now": "Reload notices now",
+    "reset_read_state": "Reset saved read state",
+    "reset_done": "Saved read state reset to defaults"
+  }
+}
