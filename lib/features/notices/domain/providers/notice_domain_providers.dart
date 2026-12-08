@@ -4,9 +4,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'notice_domain_providers.g.dart';
 
-/// Abstract provider for [NoticeRepository], bound to the concrete data-layer
-/// implementation in `bootstrap.dart`. Keeping this in `domain/` ensures
-/// presentation screens never import the `data/` layer.
 @Riverpod(keepAlive: true)
 NoticeRepository noticeRepository(Ref ref) {
   throw UnimplementedError(
@@ -14,7 +11,6 @@ NoticeRepository noticeRepository(Ref ref) {
   );
 }
 
-/// Abstract provider for [NoticeDebugControls], bound in `bootstrap.dart`.
 @Riverpod(keepAlive: true)
 NoticeDebugControls noticeDebugControls(Ref ref) {
   throw UnimplementedError(

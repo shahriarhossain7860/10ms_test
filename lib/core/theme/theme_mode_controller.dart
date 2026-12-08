@@ -6,8 +6,6 @@ part 'theme_mode_controller.g.dart';
 
 const _themeModeStorageKey = 'notice_101_theme_mode';
 
-/// Manages the user's preferred [ThemeMode] (light / dark) and persists it in
-/// [SharedPreferences].
 @Riverpod(keepAlive: true)
 class ThemeModeController extends _$ThemeModeController {
   @override

@@ -3,11 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:notice_101/core/theme/app_theme.dart';
 import 'package:notice_101/core/utils/locale_formatters.dart';
 
-/// Top header bar for the Notice Board.
-///
-/// Displays the screen title, an animated unread count pill, language/theme/
-/// test-control utility buttons, and a contextual "Mark all read" action when
-/// notices are loaded.
 class NoticesHeader extends StatelessWidget {
   const NoticesHeader({
     super.key,

@@ -2,8 +2,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'notice_debug_controls.freezed.dart';
 
-/// Deterministic fault-injection flags used to verify error, rollback, and
-/// empty states without random failures.
 @freezed
 abstract class NoticeDebugConfig with _$NoticeDebugConfig {
   const factory NoticeDebugConfig({
@@ -13,8 +11,6 @@ abstract class NoticeDebugConfig with _$NoticeDebugConfig {
   }) = _NoticeDebugConfig;
 }
 
-/// Domain interface for toggling deterministic mock API behaviors from the UI
-/// without importing the data layer.
 abstract interface class NoticeDebugControls {
   NoticeDebugConfig get config;
 

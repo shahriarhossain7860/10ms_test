@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:notice_101/core/theme/app_theme.dart';
 
-/// Pulsing skeleton placeholder list displayed while `GET /notices` is loading
-/// (5-second delay in the mock API). Matches the assessment Loading wireframe.
 class NoticeSkeletonList extends StatefulWidget {
   const NoticeSkeletonList({super.key, this.itemCount = 5});
 

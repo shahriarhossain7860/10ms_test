@@ -3,7 +3,6 @@ import 'package:notice_101/features/notices/domain/entities/notice_category.dart
 
 part 'notice.freezed.dart';
 
-/// Domain entity representing a single student notice.
 @freezed
 abstract class Notice with _$Notice {
   const Notice._();

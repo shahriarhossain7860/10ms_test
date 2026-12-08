@@ -8,9 +8,6 @@ abstract final class AppRoutes {
   static const String notices = '/notices';
 }
 
-/// Application router powered by [GoRouter]. Notice 101 intentionally uses a
-/// single-screen notice board where cards expand in place with no separate
-/// detail route.
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
   return GoRouter(

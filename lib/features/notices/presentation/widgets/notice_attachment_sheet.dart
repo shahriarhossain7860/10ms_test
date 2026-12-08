@@ -4,8 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:notice_101/core/theme/app_theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// Clean modal bottom sheet presenting a notice's attachment link with Copy
-/// and Open actions (never exposing raw platform exceptions).
 class NoticeAttachmentSheet extends StatelessWidget {
   const NoticeAttachmentSheet({
     super.key,

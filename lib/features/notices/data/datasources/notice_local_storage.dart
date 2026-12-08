@@ -2,8 +2,6 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Persists notice read/unread flags in [SharedPreferences] so read state
-/// survives full app restarts.
 class NoticeLocalStorage {
   NoticeLocalStorage(this._prefs);
 
@@ -11,7 +9,6 @@ class NoticeLocalStorage {
 
   final SharedPreferences _prefs;
 
-  /// Returns previously saved `{ noticeId: isRead }` overrides.
   Map<String, bool> loadReadFlags() {
     final raw = _prefs.getString(_storageKey);
     if (raw == null || raw.isEmpty) {
@@ -34,20 +31,17 @@ class NoticeLocalStorage {
     }
   }
 
-  /// Saves a single notice's read flag while keeping other persisted flags.
   Future<void> saveReadFlag(String id, {required bool isRead}) async {
     final current = loadReadFlags();
     current[id] = isRead;
     await _prefs.setString(_storageKey, jsonEncode(current));
   }
 
-  /// Saves multiple read flags atomically.
   Future<void> saveReadFlags(Map<String, bool> flags) async {
     final current = loadReadFlags()..addAll(flags);
     await _prefs.setString(_storageKey, jsonEncode(current));
   }
 
-  /// Clears all locally persisted read overrides.
   Future<void> clear() async {
     await _prefs.remove(_storageKey);
   }

@@ -5,7 +5,6 @@ import 'package:notice_101/features/notices/domain/entities/notice_category.dart
 part 'notice_dto.freezed.dart';
 part 'notice_dto.g.dart';
 
-/// Data transfer object matching the JSON schema returned by the Mock API.
 @freezed
 abstract class NoticeDto with _$NoticeDto {
   const NoticeDto._();

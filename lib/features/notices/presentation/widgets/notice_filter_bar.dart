@@ -5,8 +5,6 @@ import 'package:notice_101/core/utils/locale_formatters.dart';
 import 'package:notice_101/features/notices/domain/entities/notice_category.dart';
 import 'package:notice_101/features/notices/domain/entities/notice_filter.dart';
 
-/// Filter chip strip providing All, Unread (with live unread count badge), and
-/// category chips (Exams, Classes, General) matching the assessment wireframe.
 class NoticeFilterBar extends StatelessWidget {
   const NoticeFilterBar({
     super.key,

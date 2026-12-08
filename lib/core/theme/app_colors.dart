@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Semantic color tokens for Notice 101 derived from the design brief palette:
-/// `#0891B2`, `#E6F6FA`, `#0F2530`, `#E5484D`.
 @immutable
 class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
   const AppColorsExtension({

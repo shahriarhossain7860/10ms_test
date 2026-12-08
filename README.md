@@ -88,7 +88,7 @@ flutter run
 ### Verifying All States Manually
 Tap the **Test Controls** (`tune`) icon in the top-right header to access deterministic one-shot switches (no random errors):
 - **Loading State**: Launch the app or tap **Reload notices now** — skeleton placeholders remain visible for the full 5-second mock API delay.
-- **Empty State**: Toggle **Simulate empty response once** and tap **Reload notices now** (or comment out `filtered` in `lib/features/notices/data/datasources/mock_notice_adapter.dart` line 127).
+- **Empty State**: Toggle **Simulate empty response once** and tap **Reload notices now** (or return `[]` in `lib/features/notices/data/datasources/mock_notice_adapter.dart`).
 - **Error State**: Turn off the device/emulator internet connection (or toggle **Fail next load once** and reload) to view `"Couldn't load notices"`, then reconnect and tap **Retry**.
 - **Save Rollback**: Toggle **Fail next save once**, dismiss the sheet, then tap an unread notice or **Mark all read** — the change rolls back kindly and offers **RETRY**.
 

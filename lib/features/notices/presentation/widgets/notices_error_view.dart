@@ -2,8 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:notice_101/core/theme/app_theme.dart';
 
-/// Friendly error view matching the assessment Error wireframe:
-/// coral circular warning badge, calm message (no raw errors), and Retry CTA.
 class NoticesErrorView extends StatelessWidget {
   const NoticesErrorView({super.key, required this.onRetry});
 

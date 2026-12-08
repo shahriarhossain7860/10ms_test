@@ -8,16 +8,6 @@ import 'package:notice_101/features/notices/data/datasources/notice_local_storag
 
 typedef AssetStringLoader = Future<String> Function();
 
-/// Dio [HttpClientAdapter] implementing the Notice 101 Mock API backed by
-/// `assets/mock/notices.json`, with in-memory read-flag tracking and
-/// [NoticeLocalStorage] hydration on startup.
-///
-/// Supported endpoints:
-/// - `GET /notices`
-/// - `GET /notices?filter=unread`
-/// - `POST /notices/{id}/read`
-/// - `POST /notices/{id}/unread`
-/// - `POST /notices/read-all`
 class MockNoticeAdapter implements HttpClientAdapter {
   MockNoticeAdapter({
     required NoticeLocalStorage localStorage,
@@ -38,12 +28,8 @@ class MockNoticeAdapter implements HttpClientAdapter {
   final MockNoticeDebugControls _debugControls;
   final AssetStringLoader _assetLoader;
 
-  /// Delay for `GET /notices` calls (5 seconds per assessment specification so
-  /// skeleton loading is clearly visible).
   final Duration loadDelay;
 
-  /// Delay for `POST` read-state mutations so optimistic updates and rollback
-  /// transitions are realistic and observable.
   final Duration saveDelay;
 
   static final RegExp _markReadPattern = RegExp(r'^/notices/([^/]+)/read$');
@@ -51,7 +37,6 @@ class MockNoticeAdapter implements HttpClientAdapter {
 
   List<Map<String, dynamic>>? _inMemoryNotices;
 
-  /// Returns a snapshot of the current in-memory `{ id: isRead }` map.
   Map<String, bool> get currentReadFlags {
     final store = _inMemoryNotices;
     if (store == null) return const {};
@@ -61,8 +46,6 @@ class MockNoticeAdapter implements HttpClientAdapter {
     };
   }
 
-  /// Clears the in-memory store so the next request re-hydrates from the JSON
-  /// fixture and local storage.
   void resetInMemoryStore() {
     _inMemoryNotices = null;
   }
@@ -101,7 +84,6 @@ class MockNoticeAdapter implements HttpClientAdapter {
     final method = options.method.toUpperCase();
     final path = options.path;
 
-    // 1. Check real device connectivity so turning off internet shows Error.
     final isOnline = await _connectivityChecker.hasConnection();
     if (!isOnline) {
       final offlineDelay = loadDelay < const Duration(milliseconds: 300)
@@ -116,7 +98,6 @@ class MockNoticeAdapter implements HttpClientAdapter {
       );
     }
 
-    // 2. GET /notices or GET /notices?filter=unread
     if (method == 'GET' && path == '/notices') {
       if (loadDelay > Duration.zero) {
         await Future<void>.delayed(loadDelay);
@@ -140,8 +121,7 @@ class MockNoticeAdapter implements HttpClientAdapter {
           .map(Map<String, dynamic>.from)
           .toList();
 
-      // To manually verify the Empty State (Assessment Brief -> States -> 2. Empty State),
-      // comment out the `filtered` branch below and return an empty list instead.
+      // return [] to test empty state manually
       final responseNotices = simulateEmpty
           ? <Map<String, dynamic>>[]
           : filtered;
@@ -152,7 +132,6 @@ class MockNoticeAdapter implements HttpClientAdapter {
       });
     }
 
-    // 3. POST /notices/read-all
     if (method == 'POST' && path == '/notices/read-all') {
       if (saveDelay > Duration.zero) {
         await Future<void>.delayed(saveDelay);
@@ -174,14 +153,12 @@ class MockNoticeAdapter implements HttpClientAdapter {
       return _jsonResponse(200, {'updated': updatedCount});
     }
 
-    // 4. POST /notices/{id}/read
     final readMatch = _markReadPattern.firstMatch(path);
     if (method == 'POST' && readMatch != null) {
       final id = readMatch.group(1)!;
       return _handleSingleReadMutation(id: id, isRead: true);
     }
 
-    // 5. POST /notices/{id}/unread
     final unreadMatch = _markUnreadPattern.firstMatch(path);
     if (method == 'POST' && unreadMatch != null) {
       final id = unreadMatch.group(1)!;

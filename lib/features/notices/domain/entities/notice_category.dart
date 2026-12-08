@@ -1,4 +1,3 @@
-/// Categories assigned to school notices.
 enum NoticeCategory {
   exams('exams'),
   classes('classes'),

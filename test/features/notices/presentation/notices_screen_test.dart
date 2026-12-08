@@ -114,7 +114,6 @@ void main() {
     (tester) async {
       await pumpNoticeApp(tester, loadDelay: const Duration(milliseconds: 250));
 
-      // Loading state skeleton is visible before delay completes.
       expect(find.byKey(const Key('notices_skeleton_list')), findsOneWidget);
 
       await tester.pump(const Duration(milliseconds: 300));
@@ -125,7 +124,6 @@ void main() {
       expect(find.byKey(const Key('notice_new_badge_n_006')), findsOneWidget);
       expect(find.byKey(const Key('header_unread_badge')), findsOneWidget);
 
-      // Tap unread notice: expands in place, removes New badge, shows attachment chip.
       await tester.tap(find.byKey(const Key('notice_card_n_006')));
       await tester.pumpAndSettle();
 
@@ -187,19 +185,16 @@ void main() {
       await tester.pump(const Duration(milliseconds: 80));
       await tester.pumpAndSettle();
 
-      // Arm deterministic fail-next-save switch.
       h.debugControls.setFailNextSaveOnce(true);
 
       await tester.tap(find.byKey(const Key('notice_card_n_006')));
       await tester.pump(const Duration(milliseconds: 80));
       await tester.pumpAndSettle();
 
-      // Rolled back: New badge is back & friendly snackbar offers RETRY.
       expect(find.byKey(const Key('notice_new_badge_n_006')), findsOneWidget);
       expect(find.text("Couldn't mark as read"), findsOneWidget);
       expect(find.text('RETRY'), findsOneWidget);
 
-      // Tap RETRY -> succeeds cleanly!
       await tester.tap(find.text('RETRY'));
       await tester.pump(const Duration(milliseconds: 80));
       await tester.pumpAndSettle();
@@ -220,7 +215,6 @@ void main() {
       await tester.pump(const Duration(milliseconds: 80));
       await tester.pumpAndSettle();
 
-      // Switch to Unread filter, then Mark all read -> "You're all caught up".
       await tester.tap(find.byKey(const Key('filter_chip_unread')));
       await tester.pumpAndSettle();
 
@@ -231,12 +225,10 @@ void main() {
       expect(find.byKey(const Key('empty_title_unread')), findsOneWidget);
       expect(find.text("You're all caught up"), findsWidgets);
 
-      // Toggle Bangla locale -> screen title switches to Bangla.
       await tester.tap(find.byKey(const Key('language_toggle_button')));
       await tester.pumpAndSettle();
       expect(find.text('নোটিশ'), findsOneWidget);
 
-      // Toggle theme mode without error.
       await tester.tap(find.byKey(const Key('theme_toggle_button')));
       await tester.pumpAndSettle();
     },

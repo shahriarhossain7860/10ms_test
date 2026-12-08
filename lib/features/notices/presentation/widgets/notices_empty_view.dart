@@ -4,10 +4,6 @@ import 'package:notice_101/core/theme/app_theme.dart';
 
 enum NoticesEmptyKind { general, unread, filtered }
 
-/// Calm, friendly empty state matching the assessment wireframes:
-/// - [NoticesEmptyKind.general]: "No notices yet"
-/// - [NoticesEmptyKind.unread]: "You're all caught up"
-/// - [NoticesEmptyKind.filtered]: "No notices in this category" with reset CTA
 class NoticesEmptyView extends StatelessWidget {
   const NoticesEmptyView({super.key, required this.kind, this.onClearFilter});
 

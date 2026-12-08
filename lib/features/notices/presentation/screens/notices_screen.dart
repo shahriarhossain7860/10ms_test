@@ -17,9 +17,6 @@ import 'package:notice_101/features/notices/presentation/widgets/notices_empty_v
 import 'package:notice_101/features/notices/presentation/widgets/notices_error_view.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notices_header.dart';
 
-/// Single-screen Notice Board displaying all states (Loading, Empty, Error,
-/// Loaded) with in-place notice expansion, optimistic read/unread updates,
-/// kind rollback snackbars, filters, and pull-to-refresh.
 class NoticesScreen extends ConsumerWidget {
   const NoticesScreen({super.key});
 

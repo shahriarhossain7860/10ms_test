@@ -12,8 +12,6 @@ import 'package:notice_101/features/notices/data/repositories/notice_repository_
 import 'package:notice_101/features/notices/domain/providers/notice_domain_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Composition root wiring concrete data-layer implementations into domain
-/// provider overrides so presentation screens never import `data/`.
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();

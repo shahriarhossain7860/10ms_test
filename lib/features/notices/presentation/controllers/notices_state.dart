@@ -6,7 +6,6 @@ import 'package:notice_101/features/notices/domain/errors/notice_failure.dart';
 
 part 'notices_state.freezed.dart';
 
-/// One-shot UI feedback events rendered as friendly localized snackbars.
 @freezed
 sealed class NoticeUiFeedback with _$NoticeUiFeedback {
   const factory NoticeUiFeedback.markReadFailed({
@@ -39,7 +38,6 @@ sealed class NoticeUiFeedback with _$NoticeUiFeedback {
       MarkedAllReadFeedback;
 }
 
-/// Immutable state for the single-screen Notice Board.
 @freezed
 abstract class NoticesState with _$NoticesState {
   const NoticesState._();
@@ -68,9 +66,6 @@ abstract class NoticesState with _$NoticesState {
   bool get isGeneralEmpty =>
       !isInitialLoading && loadFailure == null && notices.isEmpty;
 
-  /// Notices visible under the currently active read-status and category
-  /// filters. Notices tapped while on the Unread tab stay visible until
-  /// collapsed or refreshed so the student can read the expanded body in place.
   List<Notice> get visibleNotices {
     return notices.where((notice) {
       if (selectedCategory != null && notice.category != selectedCategory) {

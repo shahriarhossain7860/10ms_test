@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:notice_101/core/theme/app_colors.dart';
 import 'package:notice_101/core/theme/app_spacing.dart';
 
-/// Builds Light and Dark [ThemeData] using [AppColorsExtension] and
-/// [AppSpacingExtension] so widgets pull all colors and spacing from theme.
 abstract final class AppTheme {
   static ThemeData light() => _buildTheme(
     brightness: Brightness.light,
@@ -149,7 +147,6 @@ abstract final class AppTheme {
   }
 }
 
-/// Convenience accessors so widgets read colors and spacing cleanly from theme.
 extension AppThemeContextX on BuildContext {
   AppColorsExtension get appColors =>
       Theme.of(this).extension<AppColorsExtension>() ??

@@ -4,8 +4,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'notice_debug_controller.g.dart';
 
-/// Reactive presentation controller exposing deterministic test/debug switches
-/// via the domain [NoticeDebugControls] contract.
 @riverpod
 class NoticeDebugController extends _$NoticeDebugController {
   @override

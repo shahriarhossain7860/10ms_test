@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:notice_101/features/notices/data/datasources/mock_notice_adapter.dart';
 import 'package:notice_101/features/notices/data/dtos/notices_response_dto.dart';
 
-/// Dio-backed remote data source wired to [MockNoticeAdapter].
 class NoticeRemoteDataSource {
   NoticeRemoteDataSource({required MockNoticeAdapter adapter})
     : _adapter = adapter,

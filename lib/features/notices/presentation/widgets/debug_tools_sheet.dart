@@ -5,9 +5,6 @@ import 'package:notice_101/core/theme/app_theme.dart';
 import 'package:notice_101/features/notices/presentation/controllers/notice_debug_controller.dart';
 import 'package:notice_101/features/notices/presentation/controllers/notices_controller.dart';
 
-/// Deterministic test/debug control sheet fulfilling the assessment brief:
-/// "There are no random errors: a small debug switch makes the next load or
-/// save fail once, so you can show the error state and the rollback."
 class DebugToolsSheet extends ConsumerWidget {
   const DebugToolsSheet({super.key});
 

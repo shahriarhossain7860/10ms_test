@@ -2,8 +2,6 @@ import 'dart:async';
 
 import 'package:notice_101/features/notices/domain/repositories/notice_debug_controls.dart';
 
-/// Concrete in-memory controller for deterministic one-shot mock API faults.
-/// No random errors are ever generated.
 class MockNoticeDebugControls implements NoticeDebugControls {
   NoticeDebugConfig _config = const NoticeDebugConfig();
   final StreamController<NoticeDebugConfig> _controller =
@@ -38,21 +36,18 @@ class MockNoticeDebugControls implements NoticeDebugControls {
     _update(_config.copyWith(simulateEmptyOnce: value));
   }
 
-  /// Consumes and resets [NoticeDebugConfig.failNextLoadOnce] atomically.
   bool consumeFailNextLoad() {
     if (!_config.failNextLoadOnce) return false;
     _update(_config.copyWith(failNextLoadOnce: false));
     return true;
   }
 
-  /// Consumes and resets [NoticeDebugConfig.failNextSaveOnce] atomically.
   bool consumeFailNextSave() {
     if (!_config.failNextSaveOnce) return false;
     _update(_config.copyWith(failNextSaveOnce: false));
     return true;
   }
 
-  /// Consumes and resets [NoticeDebugConfig.simulateEmptyOnce] atomically.
   bool consumeSimulateEmpty() {
     if (!_config.simulateEmptyOnce) return false;
     _update(_config.copyWith(simulateEmptyOnce: false));

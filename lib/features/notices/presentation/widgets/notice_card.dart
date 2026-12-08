@@ -5,12 +5,6 @@ import 'package:notice_101/core/utils/locale_formatters.dart';
 import 'package:notice_101/features/notices/domain/entities/notice.dart';
 import 'package:notice_101/features/notices/domain/entities/notice_category.dart';
 
-/// Single notice item card with:
-/// - Clear non-color unread cues (bold title, explicit "New" pill badge with
-///   dot, left accent bar, elevated contrast vs faded read styling).
-/// - Smooth in-place expansion revealing the full body text and optional
-///   attachment chip (no separate detail screen).
-/// - Swipe gesture to mark read/unread with smooth snap-back.
 class NoticeCard extends StatelessWidget {
   const NoticeCard({
     super.key,
@@ -90,8 +84,6 @@ class NoticeCard extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Structural left accent bar reinforces unread state
-                    // without relying on color alone.
                     AnimatedContainer(
                       duration: const Duration(milliseconds: 220),
                       width: isUnread ? 4 : 0,
@@ -219,8 +211,7 @@ class NoticeCard extends StatelessWidget {
       ),
       confirmDismiss: (_) async {
         onSwipeToggleRead();
-        // Return false so the card snaps back smoothly instead of being
-        // removed from the widget tree.
+        // snap back instead of removing the card
         return false;
       },
       child: cardContent,

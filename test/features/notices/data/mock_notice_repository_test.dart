@@ -99,8 +99,6 @@ void main() {
           isTrue,
         );
 
-        // Simulate a cold app restart by creating a brand-new adapter & repo
-        // sharing the same SharedPreferences instance.
         final storageAfterRestart = NoticeLocalStorage(h.prefs);
         final adapterAfterRestart = MockNoticeAdapter(
           localStorage: storageAfterRestart,
@@ -139,7 +137,6 @@ void main() {
         final unreadAfter = await h.repo.getNotices(unreadOnly: true);
         expect(unreadAfter, isEmpty);
 
-        // Verify persisted flags match every notice being read.
         final persisted = NoticeLocalStorage(h.prefs).loadReadFlags();
         expect(persisted.length, equals(12));
         expect(persisted.values.every((flag) => flag), isTrue);
@@ -196,7 +193,6 @@ void main() {
         );
         expect(h.debugControls.config.failNextSaveOnce, isFalse);
 
-        // Neither in-memory API nor local storage should have changed.
         final stillUnread = (await h.repo.getNotices()).firstWhere(
           (n) => n.id == firstUnread.id,
         );
@@ -206,7 +202,6 @@ void main() {
           isNull,
         );
 
-        // Retry now succeeds cleanly.
         await h.repo.markAsRead(firstUnread.id);
         final updated = (await h.repo.getNotices()).firstWhere(
           (n) => n.id == firstUnread.id,

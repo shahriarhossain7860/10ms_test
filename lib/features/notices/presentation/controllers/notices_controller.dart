@@ -10,8 +10,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'notices_controller.g.dart';
 
-/// Coordinates notice loading, filtering, optimistic mark-as-read / mark-all /
-/// swipe updates, rollback on failure, and double-tap protection.
 @riverpod
 class NoticesController extends _$NoticesController {
   int _feedbackCounter = 0;
@@ -23,7 +21,6 @@ class NoticesController extends _$NoticesController {
     return const NoticesState();
   }
 
-  /// Initial load (or retry from error state) showing skeleton placeholders.
   Future<void> loadInitial() async {
     if (_isLoadInFlight) return;
     _isLoadInFlight = true;
@@ -54,9 +51,6 @@ class NoticesController extends _$NoticesController {
     }
   }
 
-  /// Pull-to-refresh handler. When refreshing on the Unread filter with
-  /// existing notices, calls `GET /notices?filter=unread` and merges the
-  /// authoritative read states cleanly into memory.
   Future<void> refresh() async {
     if (_isLoadInFlight || state.isInitialLoading) return;
     _isLoadInFlight = true;
@@ -127,14 +121,10 @@ class NoticesController extends _$NoticesController {
     );
   }
 
-  /// Taps a notice card: expands/collapses it in place. If the notice is unread
-  /// and being opened, marks it read optimistically right away and rolls back
-  /// cleanly if the mock save fails.
   Future<void> onNoticeTap(String noticeId) async {
     final notice = _findNotice(noticeId);
     if (notice == null) return;
 
-    // Double-tap / concurrent-mutation guard.
     if (state.inFlightIds.contains(noticeId) || state.isMarkingAllRead) {
       return;
     }
@@ -149,7 +139,6 @@ class NoticesController extends _$NoticesController {
       return;
     }
 
-    // Already read: expand in place with no network call.
     if (notice.isRead) {
       state = state.copyWith(expandedIds: {...state.expandedIds, noticeId});
       return;
@@ -158,7 +147,6 @@ class NoticesController extends _$NoticesController {
     await _optimisticOpenAndMarkRead(noticeId);
   }
 
-  /// Retries a failed mark-as-read action from the rollback snackbar.
   Future<void> retryMarkAsRead(String noticeId) async {
     final notice = _findNotice(noticeId);
     if (notice == null || notice.isRead) return;
@@ -168,7 +156,6 @@ class NoticesController extends _$NoticesController {
     await _optimisticOpenAndMarkRead(noticeId);
   }
 
-  /// Retries a failed mark-as-unread action from the rollback snackbar.
   Future<void> retryMarkAsUnread(String noticeId) async {
     final notice = _findNotice(noticeId);
     if (notice == null || !notice.isRead) return;
@@ -179,8 +166,6 @@ class NoticesController extends _$NoticesController {
     );
   }
 
-  /// Optimistically marks every unread notice as read with rollback on failure
-  /// and protection against double taps.
   Future<void> markAllAsRead() async {
     if (state.isMarkingAllRead ||
         !state.hasUnread ||
@@ -226,8 +211,6 @@ class NoticesController extends _$NoticesController {
     }
   }
 
-  /// Bonus: Swipe a notice card to mark read or unread, offering an Undo action
-  /// on success and a friendly rollback on failure.
   Future<void> swipeToggleRead(String noticeId) async {
     final notice = _findNotice(noticeId);
     if (notice == null) return;
@@ -238,7 +221,6 @@ class NoticesController extends _$NoticesController {
     );
   }
 
-  /// Reverts a swipe read/unread toggle triggered from the Undo snackbar.
   Future<void> undoSwipeReadToggle(
     String noticeId, {
     required bool restoreReadState,
@@ -250,7 +232,6 @@ class NoticesController extends _$NoticesController {
     );
   }
 
-  /// Resets locally persisted read overrides and re-fetches notices cleanly.
   Future<void> resetLocalReadStateAndReload() async {
     if (_isLoadInFlight) return;
     await ref.read(noticeRepositoryProvider).resetLocalReadState();
@@ -283,8 +264,6 @@ class NoticesController extends _$NoticesController {
       );
     } on NoticeFailure {
       if (!ref.mounted) return;
-      // Kind rollback: restore unread state, collapse back to original card,
-      // and present a friendly snackbar with Retry.
       state = state.copyWith(
         notices: _replaceNoticeReadFlag(state.notices, noticeId, isRead: false),
         expandedIds: {...state.expandedIds}..remove(noticeId),

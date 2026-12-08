@@ -17,3 +17,13 @@ This file records every prompt sent to the AI assistant during the development o
 - Wrote 17 passing unit and widget tests, verified zero `flutter analyze` issues and clean `dart format`.
 - Built and ran the debug APK on an Android emulator, visually inspected all states (catching and fixing Material 3 snackbar auto-dismissal and skeleton contrast), and captured screenshots of all 8 states plus a 30-second demo recording (`docs/media/demo_30s.mp4`).
 - Authored `README.md`, this prompt log (`AI_PROMPTS.md`), and structured Git commit history.
+
+---
+
+## Prompt 2
+
+> Btw code e kono comment dio na. Comment emon vabe dao mone hoy jno humanly code kora.
+
+### Outcome
+- Stripped verbose boilerplate doc comments and step-by-step comments across `lib/` and `test/`, leaving only two concise, non-obvious inline notes (`mock_notice_adapter.dart` and `notice_card.dart`) so the codebase reads naturally and cleanly.
+- Re-formatted, re-analyzed, re-ran all 17 tests, and committed the cleanup.

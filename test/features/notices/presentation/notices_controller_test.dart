@@ -135,7 +135,6 @@ void main() {
         );
         addTearDown(container.dispose);
 
-        // Keep provider alive & trigger initial load.
         final sub = container.listen(noticesControllerProvider, (_, _) {});
         addTearDown(sub.close);
         await _pumpMicrotasks();
@@ -145,12 +144,10 @@ void main() {
           equals(2),
         );
 
-        // Hold markAsRead in flight to test optimistic UI + double-tap guard.
         repo.pendingMarkRead = Completer<void>();
         final controller = container.read(noticesControllerProvider.notifier);
 
         final firstTap = controller.onNoticeTap('n_1');
-        // Second rapid tap while still in flight must be ignored.
         final secondTap = controller.onNoticeTap('n_1');
 
         final midState = container.read(noticesControllerProvider);
@@ -192,7 +189,6 @@ void main() {
         expect(rolledBack.expandedIds, isNot(contains('n_1')));
         expect(rolledBack.feedback, isA<MarkReadFailedFeedback>());
 
-        // Retrying succeeds.
         await controller.retryMarkAsRead('n_1');
         final retried = container.read(noticesControllerProvider);
         expect(retried.unreadCount, equals(1));
@@ -220,14 +216,12 @@ void main() {
         final first = controller.markAllAsRead();
         final second = controller.markAllAsRead();
 
-        // Immediately optimistic 0 unread, only 1 API call.
         expect(
           container.read(noticesControllerProvider).unreadCount,
           equals(0),
         );
         expect(repo.markAllCalls, equals(1));
 
-        // Fail the in-flight mark-all request.
         repo.pendingMarkAll!.completeError(const NoticeFailure.saveFailed());
         await Future.wait([first, second]);
 
@@ -235,7 +229,7 @@ void main() {
         expect(rolledBack.unreadCount, equals(2));
         expect(rolledBack.notices[0].isRead, isFalse);
         expect(rolledBack.notices[1].isRead, isFalse);
-        expect(rolledBack.notices[2].isRead, isTrue); // remained read
+        expect(rolledBack.notices[2].isRead, isTrue);
         expect(rolledBack.feedback, isA<MarkAllReadFailedFeedback>());
       },
     );
@@ -271,7 +265,6 @@ void main() {
           equals(2),
         );
 
-        // Switch to Unread filter and refresh -> calls GET /notices?filter=unread.
         controller.selectUnreadFilter();
         expect(
           container.read(noticesControllerProvider).statusFilter,
@@ -280,7 +273,6 @@ void main() {
         await controller.refresh();
         expect(repo.unreadEndpointCalls, equals(1));
 
-        // Filter by category exams.
         controller.selectAllFilter();
         controller.toggleCategory(NoticeCategory.exams);
         expect(

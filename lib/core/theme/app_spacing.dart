@@ -2,7 +2,6 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
-/// Consistent spacing and corner-radius tokens exposed via [ThemeData].
 @immutable
 class AppSpacingExtension extends ThemeExtension<AppSpacingExtension> {
   const AppSpacingExtension({
