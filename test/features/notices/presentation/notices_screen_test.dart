@@ -233,4 +233,87 @@ void main() {
       await tester.pumpAndSettle();
     },
   );
+
+  testWidgets(
+    'renders cleanly with zero overflow on 360x640 compact phone in English and Bangla with 1.25x text scale',
+    (tester) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1.0;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.25;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+      });
+
+      await pumpNoticeApp(
+        tester,
+        loadDelay: const Duration(milliseconds: 30),
+        saveDelay: const Duration(milliseconds: 20),
+      );
+      await tester.pump(const Duration(milliseconds: 60));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+
+      await tester.tap(find.byKey(const Key('notice_card_n_006')));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+
+      await tester.tap(find.byKey(const Key('notice_attachment_n_006')));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      Navigator.of(tester.element(find.byType(BottomSheet))).pop();
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('language_toggle_button')));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+
+      await tester.tap(find.byKey(const Key('debug_tools_button')));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      Navigator.of(tester.element(find.byType(BottomSheet))).pop();
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('mark_all_read_button')));
+      await tester.pump(const Duration(milliseconds: 60));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'renders cleanly with zero overflow in 640x360 landscape and 840x1180 tablet viewports',
+    (tester) async {
+      tester.view.physicalSize = const Size(640, 360);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      await pumpNoticeApp(
+        tester,
+        loadDelay: const Duration(milliseconds: 30),
+        saveDelay: const Duration(milliseconds: 20),
+      );
+      await tester.pump(const Duration(milliseconds: 60));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+
+      await tester.tap(find.byKey(const Key('debug_tools_button')));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      Navigator.of(tester.element(find.byType(BottomSheet))).pop();
+      await tester.pumpAndSettle();
+
+      tester.view.physicalSize = const Size(840, 1180);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(
+        tester.getSize(find.byKey(const Key('notices_list_view'))).width,
+        lessThanOrEqualTo(720),
+      );
+    },
+  );
 }

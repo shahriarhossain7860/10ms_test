@@ -27,3 +27,14 @@ This file records every prompt sent to the AI assistant during the development o
 ### Outcome
 - Stripped verbose boilerplate doc comments and step-by-step comments across `lib/` and `test/`, leaving only two concise, non-obvious inline notes (`mock_notice_adapter.dart` and `notice_card.dart`) so the codebase reads naturally and cleanly.
 - Re-formatted, re-analyzed, re-ran all 17 tests, and committed the cleanup.
+
+---
+
+## Prompt 3
+
+> Accha full responsive kore dao jno 360 te o kaj kore
+
+### Outcome
+- Added a centralized `AppLayout` responsive helper (`lib/core/theme/app_responsive.dart`) adapting page padding, card padding, icon sizes, header controls, chip density, empty/error badge sizing, and `720px` max content width across compact (`<= 360px`), regular phone, compact landscape (`640x360`), and tablet/wide viewports.
+- Made sub-header rows overflow-safe in English and Bangla at large font scales, and made modal bottom sheets (`DebugToolsSheet`, `NoticeAttachmentSheet`) scrollable with adaptive stacked action buttons on narrow screens.
+- Added automated responsive widget tests covering `360x640` (with 1.25x text scale in EN & BN), `640x360` landscape, and `840x1180` tablet viewports, and verified live at `360dp` width on the Android emulator.

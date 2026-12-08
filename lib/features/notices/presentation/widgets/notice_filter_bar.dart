@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:notice_101/core/theme/app_responsive.dart';
 import 'package:notice_101/core/theme/app_theme.dart';
 import 'package:notice_101/core/utils/locale_formatters.dart';
 import 'package:notice_101/features/notices/domain/entities/notice_category.dart';
@@ -26,6 +27,7 @@ class NoticeFilterBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final spacing = context.appSpacing;
+    final layout = AppLayout.of(context);
     final languageCode = context.locale.languageCode;
     final localizedUnreadCount = LocaleFormatters.localizeDigits(
       '$unreadCount',
@@ -38,19 +40,20 @@ class NoticeFilterBar extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        spacing.md,
+        layout.pagePadding,
         spacing.xxs,
-        spacing.md,
-        spacing.sm,
+        layout.pagePadding,
+        layout.isCompact ? spacing.xs + 2 : spacing.sm,
       ),
       child: Wrap(
-        spacing: spacing.xs,
-        runSpacing: spacing.xs,
+        spacing: layout.chipSpacing,
+        runSpacing: layout.chipSpacing,
         children: [
           _NoticeFilterChip(
             key: const Key('filter_chip_all'),
             label: 'notices.filters.all'.tr(),
             selected: isAllSelected,
+            layout: layout,
             onTap: onSelectAll,
           ),
           _NoticeFilterChip(
@@ -58,24 +61,28 @@ class NoticeFilterBar extends StatelessWidget {
             label: 'notices.filters.unread'.tr(),
             badgeText: unreadCount > 0 ? localizedUnreadCount : null,
             selected: isUnreadSelected,
+            layout: layout,
             onTap: onSelectUnread,
           ),
           _NoticeFilterChip(
             key: const Key('filter_chip_exams'),
             label: 'notices.filters.exams'.tr(),
             selected: selectedCategory == NoticeCategory.exams,
+            layout: layout,
             onTap: () => onToggleCategory(NoticeCategory.exams),
           ),
           _NoticeFilterChip(
             key: const Key('filter_chip_classes'),
             label: 'notices.filters.classes'.tr(),
             selected: selectedCategory == NoticeCategory.classes,
+            layout: layout,
             onTap: () => onToggleCategory(NoticeCategory.classes),
           ),
           _NoticeFilterChip(
             key: const Key('filter_chip_general'),
             label: 'notices.filters.general'.tr(),
             selected: selectedCategory == NoticeCategory.general,
+            layout: layout,
             onTap: () => onToggleCategory(NoticeCategory.general),
           ),
         ],
@@ -89,12 +96,14 @@ class _NoticeFilterChip extends StatelessWidget {
     super.key,
     required this.label,
     required this.selected,
+    required this.layout,
     required this.onTap,
     this.badgeText,
   });
 
   final String label;
   final bool selected;
+  final AppLayout layout;
   final VoidCallback onTap;
   final String? badgeText;
 
@@ -122,8 +131,8 @@ class _NoticeFilterChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(spacing.radiusFull),
           child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: spacing.md - 2,
-              vertical: spacing.xs,
+              horizontal: layout.chipHorizontalPadding,
+              vertical: layout.chipVerticalPadding,
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -131,7 +140,7 @@ class _NoticeFilterChip extends StatelessWidget {
                 Text(
                   label,
                   style: textTheme.labelMedium?.copyWith(
-                    fontSize: 13,
+                    fontSize: layout.isCompact ? 12.5 : 13,
                     fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
                     color: selected
                         ? colors.onPrimary
@@ -139,7 +148,7 @@ class _NoticeFilterChip extends StatelessWidget {
                   ),
                 ),
                 if (badgeText != null) ...[
-                  SizedBox(width: spacing.xs - 2),
+                  SizedBox(width: layout.isCompact ? 5 : spacing.xs - 2),
                   Container(
                     padding: EdgeInsets.symmetric(
                       horizontal: spacing.xxs + 2,

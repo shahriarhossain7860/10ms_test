@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:notice_101/core/theme/app_responsive.dart';
 import 'package:notice_101/core/theme/app_theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -22,6 +23,8 @@ class NoticeAttachmentSheet extends StatelessWidget {
     return showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
+      isScrollControlled: true,
+      constraints: const BoxConstraints(maxWidth: 560),
       builder: (_) => NoticeAttachmentSheet(label: label, url: url),
     );
   }
@@ -30,102 +33,151 @@ class NoticeAttachmentSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.appColors;
     final spacing = context.appSpacing;
+    final layout = AppLayout.of(context);
     final textTheme = Theme.of(context).textTheme;
 
+    final copyButton = OutlinedButton.icon(
+      onPressed: () async {
+        await Clipboard.setData(ClipboardData(text: url));
+        if (!context.mounted) return;
+        Navigator.of(context).pop();
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text('notices.attachment.copied'.tr()),
+              persist: false,
+            ),
+          );
+      },
+      style: OutlinedButton.styleFrom(
+        foregroundColor: colors.textPrimary,
+        side: BorderSide(color: colors.chipUnselectedBorder),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(spacing.radiusFull),
+        ),
+        padding: EdgeInsets.symmetric(
+          horizontal: spacing.md,
+          vertical: spacing.sm,
+        ),
+      ),
+      icon: const Icon(Icons.copy_rounded, size: 18),
+      label: Text(
+        'notices.attachment.copy_link'.tr(),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+    );
+
+    final openButton = FilledButton.icon(
+      onPressed: () => _openLink(context),
+      style: FilledButton.styleFrom(
+        padding: EdgeInsets.symmetric(
+          horizontal: spacing.md,
+          vertical: spacing.sm,
+        ),
+      ),
+      icon: const Icon(Icons.open_in_new_rounded, size: 18),
+      label: Text(
+        'notices.attachment.open_link'.tr(),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+    );
+
     return SafeArea(
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(spacing.lg, 0, spacing.lg, spacing.lg),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: colors.primarySurface,
-                    borderRadius: BorderRadius.circular(spacing.radiusSm),
-                  ),
-                  child: Icon(Icons.attach_file_rounded, color: colors.primary),
-                ),
-                SizedBox(width: spacing.sm),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'notices.attachment.sheet_title'.tr(),
-                        style: textTheme.bodySmall,
-                      ),
-                      Text(
-                        label,
-                        style: textTheme.titleMedium,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: spacing.md),
-            Container(
-              width: double.infinity,
-              padding: EdgeInsets.all(spacing.sm),
-              decoration: BoxDecoration(
-                color: colors.background,
-                borderRadius: BorderRadius.circular(spacing.radiusSm),
-                border: Border.all(color: colors.divider),
-              ),
-              child: Text(
-                url,
-                style: textTheme.bodySmall?.copyWith(
-                  color: colors.textSecondary,
-                ),
-              ),
-            ),
-            SizedBox(height: spacing.lg),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () async {
-                      await Clipboard.setData(ClipboardData(text: url));
-                      if (!context.mounted) return;
-                      Navigator.of(context).pop();
-                      ScaffoldMessenger.of(context)
-                        ..hideCurrentSnackBar()
-                        ..showSnackBar(
-                          SnackBar(
-                            content: Text('notices.attachment.copied'.tr()),
-                          ),
-                        );
-                    },
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: colors.textPrimary,
-                      side: BorderSide(color: colors.chipUnselectedBorder),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(spacing.radiusFull),
-                      ),
-                      padding: EdgeInsets.symmetric(vertical: spacing.sm),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.8,
+        ),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(
+            layout.isCompact ? spacing.md : spacing.lg,
+            0,
+            layout.isCompact ? spacing.md : spacing.lg,
+            spacing.lg,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: layout.iconBoxSize,
+                    height: layout.iconBoxSize,
+                    decoration: BoxDecoration(
+                      color: colors.primarySurface,
+                      borderRadius: BorderRadius.circular(spacing.radiusSm),
                     ),
-                    icon: const Icon(Icons.copy_rounded, size: 18),
-                    label: Text('notices.attachment.copy_link'.tr()),
+                    child: Icon(
+                      Icons.attach_file_rounded,
+                      size: layout.iconSize,
+                      color: colors.primary,
+                    ),
+                  ),
+                  SizedBox(width: spacing.sm),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'notices.attachment.sheet_title'.tr(),
+                          style: textTheme.bodySmall,
+                        ),
+                        Text(
+                          label,
+                          style: textTheme.titleMedium?.copyWith(
+                            fontSize: layout.cardTitleFontSize,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: spacing.md),
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.all(spacing.sm),
+                decoration: BoxDecoration(
+                  color: colors.background,
+                  borderRadius: BorderRadius.circular(spacing.radiusSm),
+                  border: Border.all(color: colors.divider),
+                ),
+                child: Text(
+                  url,
+                  style: textTheme.bodySmall?.copyWith(
+                    color: colors.textSecondary,
                   ),
                 ),
-                SizedBox(width: spacing.sm),
-                Expanded(
-                  child: FilledButton.icon(
-                    onPressed: () => _openLink(context),
-                    icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                    label: Text('notices.attachment.open_link'.tr()),
-                  ),
-                ),
-              ],
-            ),
-          ],
+              ),
+              SizedBox(height: spacing.lg),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  if (constraints.maxWidth < 340) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        openButton,
+                        SizedBox(height: spacing.xs),
+                        copyButton,
+                      ],
+                    );
+                  }
+                  return Row(
+                    children: [
+                      Expanded(child: copyButton),
+                      SizedBox(width: spacing.sm),
+                      Expanded(child: openButton),
+                    ],
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -147,7 +199,10 @@ class NoticeAttachmentSheet extends StatelessWidget {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          SnackBar(content: Text('notices.attachment.cannot_open'.tr())),
+          SnackBar(
+            content: Text('notices.attachment.cannot_open'.tr()),
+            persist: false,
+          ),
         );
     }
   }

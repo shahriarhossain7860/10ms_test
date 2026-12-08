@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:notice_101/core/theme/app_responsive.dart';
 import 'package:notice_101/core/theme/app_theme.dart';
 
 enum NoticesEmptyKind { general, unread, filtered }
@@ -14,6 +15,7 @@ class NoticesEmptyView extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.appColors;
     final spacing = context.appSpacing;
+    final layout = AppLayout.of(context);
     final textTheme = Theme.of(context).textTheme;
 
     final (icon, title, subtitle) = switch (kind) {
@@ -42,25 +44,37 @@ class NoticesEmptyView extends StatelessWidget {
             constraints: BoxConstraints(minHeight: constraints.maxHeight),
             child: Center(
               child: Padding(
-                padding: EdgeInsets.all(spacing.xl),
+                padding: EdgeInsets.all(
+                  layout.isCompact || layout.isShortHeight
+                      ? spacing.md
+                      : spacing.xl,
+                ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Container(
-                      width: 96,
-                      height: 96,
+                      width: layout.emptyBadgeSize,
+                      height: layout.emptyBadgeSize,
                       decoration: BoxDecoration(
                         color: colors.primarySurface,
                         shape: BoxShape.circle,
                       ),
-                      child: Icon(icon, size: 42, color: colors.primary),
+                      child: Icon(
+                        icon,
+                        size: layout.emptyIconSize,
+                        color: colors.primary,
+                      ),
                     ),
-                    SizedBox(height: spacing.lg),
+                    SizedBox(
+                      height: layout.isShortHeight ? spacing.md : spacing.lg,
+                    ),
                     Text(
                       title,
                       key: Key('empty_title_${kind.name}'),
                       textAlign: TextAlign.center,
-                      style: textTheme.titleMedium?.copyWith(fontSize: 18),
+                      style: textTheme.titleMedium?.copyWith(
+                        fontSize: layout.isCompact ? 17 : 18,
+                      ),
                     ),
                     SizedBox(height: spacing.xs),
                     ConstrainedBox(

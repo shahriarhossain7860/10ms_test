@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:notice_101/core/theme/app_responsive.dart';
 import 'package:notice_101/core/theme/app_theme.dart';
 
 class NoticeSkeletonList extends StatefulWidget {
@@ -33,6 +34,7 @@ class _NoticeSkeletonListState extends State<NoticeSkeletonList>
   Widget build(BuildContext context) {
     final colors = context.appColors;
     final spacing = context.appSpacing;
+    final layout = AppLayout.of(context);
 
     return AnimatedBuilder(
       animation: _controller,
@@ -47,15 +49,17 @@ class _NoticeSkeletonListState extends State<NoticeSkeletonList>
           key: const Key('notices_skeleton_list'),
           physics: const NeverScrollableScrollPhysics(),
           padding: EdgeInsets.fromLTRB(
-            spacing.md,
+            layout.pagePadding,
             spacing.xs,
-            spacing.md,
+            layout.pagePadding,
             spacing.xl,
           ),
           itemCount: widget.itemCount,
-          separatorBuilder: (_, _) => SizedBox(height: spacing.md),
+          separatorBuilder: (_, _) =>
+              SizedBox(height: layout.isCompact ? spacing.sm + 2 : spacing.md),
           itemBuilder: (_, index) => _SkeletonRow(
             color: fill,
+            avatarSize: layout.iconBoxSize + 6,
             secondaryWidthFactor: index.isEven ? 0.56 : 0.44,
           ),
         );
@@ -65,9 +69,14 @@ class _NoticeSkeletonListState extends State<NoticeSkeletonList>
 }
 
 class _SkeletonRow extends StatelessWidget {
-  const _SkeletonRow({required this.color, required this.secondaryWidthFactor});
+  const _SkeletonRow({
+    required this.color,
+    required this.avatarSize,
+    required this.secondaryWidthFactor,
+  });
 
   final Color color;
+  final double avatarSize;
   final double secondaryWidthFactor;
 
   @override
@@ -78,8 +87,8 @@ class _SkeletonRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Container(
-          width: 52,
-          height: 52,
+          width: avatarSize,
+          height: avatarSize,
           decoration: BoxDecoration(
             color: color,
             borderRadius: BorderRadius.circular(spacing.radiusSm + 2),

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:notice_101/core/theme/app_responsive.dart';
 import 'package:notice_101/core/theme/app_theme.dart';
 import 'package:notice_101/core/theme/theme_mode_controller.dart';
 import 'package:notice_101/features/notices/presentation/controllers/notice_debug_controller.dart';
@@ -26,6 +27,7 @@ class NoticesScreen extends ConsumerWidget {
     final controller = ref.read(noticesControllerProvider.notifier);
     final debugConfig = ref.watch(noticeDebugControllerProvider);
     final colors = context.appColors;
+    final layout = AppLayout.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     ref.listen<bool>(
@@ -59,54 +61,61 @@ class NoticesScreen extends ConsumerWidget {
       backgroundColor: colors.background,
       body: SafeArea(
         bottom: false,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            NoticesHeader(
-              unreadCount: state.unreadCount,
-              showContentActions: showContentChrome,
-              canMarkAllRead:
-                  state.hasUnread &&
-                  !state.isMarkingAllRead &&
-                  state.inFlightIds.isEmpty,
-              isDarkMode: isDark,
-              hasArmedDebugSwitch: hasArmedDebugSwitch,
-              onMarkAllRead: () => unawaited(controller.markAllAsRead()),
-              onToggleLocale: () {
-                final nextLocale = context.locale.languageCode == 'bn'
-                    ? const Locale('en')
-                    : const Locale('bn');
-                unawaited(context.setLocale(nextLocale));
-              },
-              onToggleTheme: () {
-                final platformBrightness = MediaQuery.platformBrightnessOf(
-                  context,
-                );
-                unawaited(
-                  ref
-                      .read(themeModeControllerProvider.notifier)
-                      .toggle(platformBrightness),
-                );
-              },
-              onOpenDebugTools: () => unawaited(DebugToolsSheet.show(context)),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: layout.maxContentWidth),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                NoticesHeader(
+                  unreadCount: state.unreadCount,
+                  showContentActions: showContentChrome,
+                  canMarkAllRead:
+                      state.hasUnread &&
+                      !state.isMarkingAllRead &&
+                      state.inFlightIds.isEmpty,
+                  isDarkMode: isDark,
+                  hasArmedDebugSwitch: hasArmedDebugSwitch,
+                  onMarkAllRead: () => unawaited(controller.markAllAsRead()),
+                  onToggleLocale: () {
+                    final nextLocale = context.locale.languageCode == 'bn'
+                        ? const Locale('en')
+                        : const Locale('bn');
+                    unawaited(context.setLocale(nextLocale));
+                  },
+                  onToggleTheme: () {
+                    final platformBrightness = MediaQuery.platformBrightnessOf(
+                      context,
+                    );
+                    unawaited(
+                      ref
+                          .read(themeModeControllerProvider.notifier)
+                          .toggle(platformBrightness),
+                    );
+                  },
+                  onOpenDebugTools: () =>
+                      unawaited(DebugToolsSheet.show(context)),
+                ),
+                if (showContentChrome)
+                  NoticeFilterBar(
+                    statusFilter: state.statusFilter,
+                    selectedCategory: state.selectedCategory,
+                    unreadCount: state.unreadCount,
+                    onSelectAll: controller.selectAllFilter,
+                    onSelectUnread: controller.selectUnreadFilter,
+                    onToggleCategory: controller.toggleCategory,
+                  ),
+                Expanded(
+                  child: _buildBody(
+                    context: context,
+                    state: state,
+                    controller: controller,
+                    layout: layout,
+                  ),
+                ),
+              ],
             ),
-            if (showContentChrome)
-              NoticeFilterBar(
-                statusFilter: state.statusFilter,
-                selectedCategory: state.selectedCategory,
-                unreadCount: state.unreadCount,
-                onSelectAll: controller.selectAllFilter,
-                onSelectUnread: controller.selectUnreadFilter,
-                onToggleCategory: controller.toggleCategory,
-              ),
-            Expanded(
-              child: _buildBody(
-                context: context,
-                state: state,
-                controller: controller,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -116,6 +125,7 @@ class NoticesScreen extends ConsumerWidget {
     required BuildContext context,
     required NoticesState state,
     required NoticesController controller,
+    required AppLayout layout,
   }) {
     if (state.isInitialLoading) {
       return const NoticeSkeletonList();
@@ -164,13 +174,13 @@ class NoticesScreen extends ConsumerWidget {
         key: const Key('notices_list_view'),
         physics: const AlwaysScrollableScrollPhysics(),
         padding: EdgeInsets.fromLTRB(
-          appSpacing.md,
+          layout.pagePadding,
           appSpacing.xxs,
-          appSpacing.md,
+          layout.pagePadding,
           appSpacing.xxl + MediaQuery.paddingOf(context).bottom,
         ),
         itemCount: visibleNotices.length,
-        separatorBuilder: (_, _) => SizedBox(height: appSpacing.sm),
+        separatorBuilder: (_, _) => SizedBox(height: layout.cardGap),
         itemBuilder: (context, index) {
           final notice = visibleNotices[index];
           final isExpanded = state.expandedIds.contains(notice.id);
@@ -210,6 +220,7 @@ class NoticesScreen extends ConsumerWidget {
   ) {
     final controller = ref.read(noticesControllerProvider.notifier);
     final messenger = ScaffoldMessenger.of(context);
+    final layout = AppLayout.of(context);
     messenger.hideCurrentSnackBar();
 
     final (String message, SnackBarAction? action) = switch (feedback) {
@@ -269,6 +280,7 @@ class NoticesScreen extends ConsumerWidget {
       SnackBar(
         content: Text(message),
         action: action,
+        width: layout.isExpanded ? 520 : null,
         duration: const Duration(seconds: 4),
         persist: false,
       ),

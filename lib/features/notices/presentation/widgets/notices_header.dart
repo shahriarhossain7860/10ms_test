@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:notice_101/core/theme/app_responsive.dart';
 import 'package:notice_101/core/theme/app_theme.dart';
 import 'package:notice_101/core/utils/locale_formatters.dart';
 
@@ -31,6 +32,7 @@ class NoticesHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.appColors;
     final spacing = context.appSpacing;
+    final layout = AppLayout.of(context);
     final textTheme = Theme.of(context).textTheme;
     final languageCode = context.locale.languageCode;
     final localizedCount = LocaleFormatters.localizeDigits(
@@ -40,9 +42,9 @@ class NoticesHeader extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        spacing.md,
-        spacing.sm,
-        spacing.md,
+        layout.pagePadding,
+        layout.isShortHeight ? spacing.xs : spacing.sm,
+        layout.pagePadding,
         spacing.xs,
       ),
       child: Column(
@@ -57,12 +59,15 @@ class NoticesHeader extends StatelessWidget {
                     Flexible(
                       child: Text(
                         'notices.screen_title'.tr(),
-                        style: textTheme.headlineSmall,
+                        style: textTheme.headlineSmall?.copyWith(
+                          fontSize: layout.titleFontSize,
+                        ),
+                        maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     if (showContentActions && unreadCount > 0) ...[
-                      SizedBox(width: spacing.xs),
+                      SizedBox(width: layout.isCompact ? 6 : spacing.xs),
                       AnimatedSwitcher(
                         duration: const Duration(milliseconds: 200),
                         transitionBuilder: (child, animation) =>
@@ -70,7 +75,7 @@ class NoticesHeader extends StatelessWidget {
                         child: Container(
                           key: ValueKey('header-unread-$unreadCount'),
                           padding: EdgeInsets.symmetric(
-                            horizontal: spacing.xs + 2,
+                            horizontal: layout.isCompact ? 8 : spacing.xs + 2,
                             vertical: spacing.xxs / 2 + 1,
                           ),
                           decoration: BoxDecoration(
@@ -93,14 +98,17 @@ class NoticesHeader extends StatelessWidget {
                   ],
                 ),
               ),
+              SizedBox(width: spacing.xs),
               _LanguageButton(
                 label: 'controls.language_code'.tr(),
                 tooltip: 'notices.semantics.language_toggle'.tr(),
+                isCompact: layout.isCompact,
                 onPressed: onToggleLocale,
               ),
               SizedBox(width: spacing.xxs),
               _CompactIconButton(
                 key: const Key('theme_toggle_button'),
+                size: layout.headerIconButtonSize,
                 icon: isDarkMode
                     ? Icons.light_mode_outlined
                     : Icons.dark_mode_outlined,
@@ -110,6 +118,7 @@ class NoticesHeader extends StatelessWidget {
               SizedBox(width: spacing.xxs),
               _CompactIconButton(
                 key: const Key('debug_tools_button'),
+                size: layout.headerIconButtonSize,
                 icon: Icons.tune_rounded,
                 tooltip: 'notices.semantics.debug_tools'.tr(),
                 showIndicatorDot: hasArmedDebugSwitch,
@@ -118,45 +127,54 @@ class NoticesHeader extends StatelessWidget {
             ],
           ),
           if (showContentActions) ...[
-            SizedBox(height: spacing.xs),
+            SizedBox(height: layout.isCompact ? 6 : spacing.xs),
             Row(
               children: [
-                if (unreadCount > 0)
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: colors.primary,
-                          shape: BoxShape.circle,
+                Expanded(
+                  child: unreadCount > 0
+                      ? Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 8,
+                              height: 8,
+                              decoration: BoxDecoration(
+                                color: colors.primary,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            SizedBox(width: spacing.xs),
+                            Flexible(
+                              child: Text(
+                                'notices.unread_badge_label'.tr(
+                                  args: [localizedCount],
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: textTheme.bodySmall?.copyWith(
+                                  color: colors.textSecondary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
+                        )
+                      : Text(
+                          'notices.empty.unread_title'.tr(),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: textTheme.bodySmall?.copyWith(
+                            color: colors.textMuted,
+                          ),
                         ),
-                      ),
-                      SizedBox(width: spacing.xs),
-                      Text(
-                        'notices.unread_badge_label'.tr(args: [localizedCount]),
-                        style: textTheme.bodySmall?.copyWith(
-                          color: colors.textSecondary,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  )
-                else
-                  Text(
-                    'notices.empty.unread_title'.tr(),
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colors.textMuted,
-                    ),
-                  ),
-                const Spacer(),
+                ),
+                SizedBox(width: spacing.xs),
                 TextButton(
                   key: const Key('mark_all_read_button'),
                   onPressed: canMarkAllRead ? onMarkAllRead : null,
                   style: TextButton.styleFrom(
                     padding: EdgeInsets.symmetric(
-                      horizontal: spacing.xs,
+                      horizontal: layout.isCompact ? 6 : spacing.xs,
                       vertical: spacing.xxs,
                     ),
                     minimumSize: Size.zero,
@@ -164,7 +182,10 @@ class NoticesHeader extends StatelessWidget {
                   ),
                   child: Text(
                     'notices.mark_all_read'.tr(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: textTheme.labelLarge?.copyWith(
+                      fontSize: layout.isCompact ? 13 : 14,
                       color: canMarkAllRead ? colors.primary : colors.textMuted,
                     ),
                   ),
@@ -182,11 +203,13 @@ class _LanguageButton extends StatelessWidget {
   const _LanguageButton({
     required this.label,
     required this.tooltip,
+    required this.isCompact,
     required this.onPressed,
   });
 
   final String label;
   final String tooltip;
+  final bool isCompact;
   final VoidCallback onPressed;
 
   @override
@@ -208,8 +231,8 @@ class _LanguageButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(spacing.radiusFull),
           child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: spacing.sm - 2,
-              vertical: spacing.xxs + 2,
+              horizontal: isCompact ? 8 : spacing.sm - 2,
+              vertical: isCompact ? 5 : spacing.xxs + 2,
             ),
             child: Text(
               label,
@@ -228,12 +251,14 @@ class _LanguageButton extends StatelessWidget {
 class _CompactIconButton extends StatelessWidget {
   const _CompactIconButton({
     super.key,
+    required this.size,
     required this.icon,
     required this.tooltip,
     required this.onPressed,
     this.showIndicatorDot = false,
   });
 
+  final double size;
   final IconData icon;
   final String tooltip;
   final VoidCallback onPressed;
@@ -260,16 +285,16 @@ class _CompactIconButton extends StatelessWidget {
           onTap: onPressed,
           borderRadius: BorderRadius.circular(spacing.radiusFull),
           child: SizedBox(
-            width: 34,
-            height: 34,
+            width: size,
+            height: size,
             child: Stack(
               alignment: Alignment.center,
               children: [
-                Icon(icon, size: 18, color: colors.textPrimary),
+                Icon(icon, size: size * 0.53, color: colors.textPrimary),
                 if (showIndicatorDot)
                   Positioned(
-                    top: 6,
-                    right: 6,
+                    top: 5,
+                    right: 5,
                     child: Container(
                       width: 7,
                       height: 7,

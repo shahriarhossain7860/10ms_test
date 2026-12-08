@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:notice_101/core/theme/app_responsive.dart';
 import 'package:notice_101/core/theme/app_theme.dart';
 import 'package:notice_101/core/utils/locale_formatters.dart';
 import 'package:notice_101/features/notices/domain/entities/notice.dart';
@@ -27,6 +28,7 @@ class NoticeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.appColors;
     final spacing = context.appSpacing;
+    final layout = AppLayout.of(context);
     final textTheme = Theme.of(context).textTheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final languageCode = context.locale.languageCode;
@@ -80,111 +82,125 @@ class NoticeCard extends StatelessWidget {
             child: InkWell(
               key: Key('notice_card_${notice.id}'),
               onTap: onTap,
-              child: IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    AnimatedContainer(
+              child: Stack(
+                children: [
+                  Positioned(
+                    left: 0,
+                    top: 0,
+                    bottom: 0,
+                    child: AnimatedContainer(
                       duration: const Duration(milliseconds: 220),
                       width: isUnread ? 4 : 0,
                       color: colors.primary,
                     ),
-                    Expanded(
-                      child: Padding(
-                        padding: EdgeInsets.all(spacing.md),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                _CategoryIconBox(
-                                  category: notice.category,
-                                  isUnread: isUnread,
+                  ),
+                  AnimatedPadding(
+                    duration: const Duration(milliseconds: 220),
+                    padding: EdgeInsets.only(left: isUnread ? 4 : 0),
+                    child: Padding(
+                      padding: EdgeInsets.all(layout.cardPadding),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _CategoryIconBox(
+                                category: notice.category,
+                                isUnread: isUnread,
+                                boxSize: layout.iconBoxSize,
+                                iconSize: layout.iconSize,
+                              ),
+                              SizedBox(
+                                width: layout.isCompact ? 10 : spacing.sm,
+                              ),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      title,
+                                      style: textTheme.titleMedium?.copyWith(
+                                        fontSize: layout.cardTitleFontSize,
+                                        fontWeight: isUnread
+                                            ? FontWeight.w700
+                                            : FontWeight.w500,
+                                        color: isUnread
+                                            ? colors.textPrimary
+                                            : colors.textMuted,
+                                      ),
+                                    ),
+                                    SizedBox(height: spacing.xxs),
+                                    Text(
+                                      '$formattedTime · $categoryLabel',
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: textTheme.bodySmall?.copyWith(
+                                        fontSize: layout.isCompact ? 12 : 13,
+                                        color: isUnread
+                                            ? colors.textSecondary
+                                            : colors.textMuted,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                SizedBox(width: spacing.sm),
-                                Expanded(
-                                  child: Column(
+                              ),
+                              SizedBox(
+                                width: layout.isCompact ? 6 : spacing.xs,
+                              ),
+                              _TrailingStatus(
+                                noticeId: notice.id,
+                                isUnread: isUnread,
+                                isExpanded: isExpanded,
+                                isCompact: layout.isCompact,
+                              ),
+                            ],
+                          ),
+                          AnimatedSize(
+                            duration: const Duration(milliseconds: 220),
+                            curve: Curves.easeOutCubic,
+                            alignment: Alignment.topCenter,
+                            child: isExpanded
+                                ? Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
+                                      SizedBox(height: spacing.sm),
+                                      Divider(height: 1, color: colors.divider),
+                                      SizedBox(height: spacing.sm),
                                       Text(
-                                        title,
-                                        style: textTheme.titleMedium?.copyWith(
-                                          fontWeight: isUnread
-                                              ? FontWeight.w700
-                                              : FontWeight.w500,
-                                          color: isUnread
-                                              ? colors.textPrimary
-                                              : colors.textMuted,
+                                        body,
+                                        key: Key('notice_body_${notice.id}'),
+                                        style: textTheme.bodyMedium?.copyWith(
+                                          fontSize: layout.isCompact
+                                              ? 13.5
+                                              : 14,
+                                          color: colors.textPrimary,
+                                          height: 1.55,
                                         ),
                                       ),
-                                      SizedBox(height: spacing.xxs),
-                                      Text(
-                                        '$formattedTime · $categoryLabel',
-                                        style: textTheme.bodySmall?.copyWith(
-                                          color: isUnread
-                                              ? colors.textSecondary
-                                              : colors.textMuted,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                SizedBox(width: spacing.xs),
-                                _TrailingStatus(
-                                  noticeId: notice.id,
-                                  isUnread: isUnread,
-                                  isExpanded: isExpanded,
-                                ),
-                              ],
-                            ),
-                            AnimatedSize(
-                              duration: const Duration(milliseconds: 220),
-                              curve: Curves.easeOutCubic,
-                              alignment: Alignment.topCenter,
-                              child: isExpanded
-                                  ? Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
+                                      if (notice.hasAttachment) ...[
                                         SizedBox(height: spacing.sm),
-                                        Divider(
-                                          height: 1,
-                                          color: colors.divider,
+                                        _AttachmentChip(
+                                          noticeId: notice.id,
+                                          label:
+                                              notice.localizedAttachmentLabel(
+                                                languageCode,
+                                              ) ??
+                                              'notices.attachment.default_label'
+                                                  .tr(),
+                                          onTap: onAttachmentTap,
                                         ),
-                                        SizedBox(height: spacing.sm),
-                                        Text(
-                                          body,
-                                          key: Key('notice_body_${notice.id}'),
-                                          style: textTheme.bodyMedium?.copyWith(
-                                            color: colors.textPrimary,
-                                            height: 1.55,
-                                          ),
-                                        ),
-                                        if (notice.hasAttachment) ...[
-                                          SizedBox(height: spacing.sm),
-                                          _AttachmentChip(
-                                            noticeId: notice.id,
-                                            label:
-                                                notice.localizedAttachmentLabel(
-                                                  languageCode,
-                                                ) ??
-                                                'notices.attachment.default_label'
-                                                    .tr(),
-                                            onTap: onAttachmentTap,
-                                          ),
-                                        ],
                                       ],
-                                    )
-                                  : const SizedBox.shrink(),
-                            ),
-                          ],
-                        ),
+                                    ],
+                                  )
+                                : const SizedBox.shrink(),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -228,10 +244,17 @@ class NoticeCard extends StatelessWidget {
 }
 
 class _CategoryIconBox extends StatelessWidget {
-  const _CategoryIconBox({required this.category, required this.isUnread});
+  const _CategoryIconBox({
+    required this.category,
+    required this.isUnread,
+    required this.boxSize,
+    required this.iconSize,
+  });
 
   final NoticeCategory category;
   final bool isUnread;
+  final double boxSize;
+  final double iconSize;
 
   @override
   Widget build(BuildContext context) {
@@ -249,8 +272,8 @@ class _CategoryIconBox extends StatelessWidget {
       children: [
         AnimatedContainer(
           duration: const Duration(milliseconds: 220),
-          width: 44,
-          height: 44,
+          width: boxSize,
+          height: boxSize,
           decoration: BoxDecoration(
             color: isUnread
                 ? colors.primarySurface
@@ -259,7 +282,7 @@ class _CategoryIconBox extends StatelessWidget {
           ),
           child: Icon(
             iconData,
-            size: 22,
+            size: iconSize,
             color: isUnread ? colors.primary : colors.textMuted,
           ),
         ),
@@ -287,11 +310,13 @@ class _TrailingStatus extends StatelessWidget {
     required this.noticeId,
     required this.isUnread,
     required this.isExpanded,
+    required this.isCompact,
   });
 
   final String noticeId;
   final bool isUnread;
   final bool isExpanded;
+  final bool isCompact;
 
   @override
   Widget build(BuildContext context) {
@@ -305,7 +330,10 @@ class _TrailingStatus extends StatelessWidget {
         if (isUnread)
           Container(
             key: Key('notice_new_badge_$noticeId'),
-            padding: EdgeInsets.symmetric(horizontal: spacing.xs, vertical: 3),
+            padding: EdgeInsets.symmetric(
+              horizontal: isCompact ? 6 : spacing.xs,
+              vertical: isCompact ? 2.5 : 3,
+            ),
             decoration: BoxDecoration(
               color: colors.primarySurface,
               borderRadius: BorderRadius.circular(spacing.radiusFull),
@@ -315,8 +343,8 @@ class _TrailingStatus extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  width: 6,
-                  height: 6,
+                  width: 5.5,
+                  height: 5.5,
                   decoration: BoxDecoration(
                     color: colors.primary,
                     shape: BoxShape.circle,
@@ -328,7 +356,7 @@ class _TrailingStatus extends StatelessWidget {
                   style: textTheme.labelMedium?.copyWith(
                     color: colors.primary,
                     fontWeight: FontWeight.w700,
-                    fontSize: 11.5,
+                    fontSize: isCompact ? 11 : 11.5,
                   ),
                 ),
               ],
@@ -419,6 +447,7 @@ class _SwipeActionBackground extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.appColors;
     final spacing = context.appSpacing;
+    final layout = AppLayout.of(context);
     final foreground = isUnread ? colors.primary : colors.swipeUnreadFg;
     final background = isUnread ? colors.swipeReadBg : colors.swipeUnreadBg;
     final label = isUnread
@@ -430,7 +459,7 @@ class _SwipeActionBackground extends StatelessWidget {
 
     return Container(
       alignment: alignment,
-      padding: EdgeInsets.symmetric(horizontal: spacing.lg),
+      padding: EdgeInsets.symmetric(horizontal: layout.pagePadding + 4),
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(spacing.radiusMd),
@@ -440,11 +469,15 @@ class _SwipeActionBackground extends StatelessWidget {
         children: [
           Icon(icon, color: foreground, size: 20),
           SizedBox(width: spacing.xs),
-          Text(
-            label,
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: foreground,
-              fontWeight: FontWeight.w700,
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                color: foreground,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ],
